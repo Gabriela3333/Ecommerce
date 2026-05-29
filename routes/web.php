@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\AdminProdutosController;
 
 Route::get('/','App\Http\Controllers\WebsiteController@home');
 Route::get('/catalogo', 'App\Http\Controllers\WebsiteController@catalogo');
@@ -18,10 +19,9 @@ Route::prefix('/admin')->group(function (){
         return view('admin.home');
     });
 
-    Route::get('/produtos', function () {
-        return view('admin.produtos');
-    });
 
+    Route::get('/produtos', [AdminProdutosController::class, 'index']);
+ 
     Route::get('/pedidos', function () {
         return view('admin.pedidos');
     });
